@@ -1,0 +1,47 @@
+# Annotation Template
+# -------------------
+# Copy this file and rename to match your PDF stem:
+#   corpus/my-document.pdf  ->  annotations/my-document.yaml
+#
+# Fill in the expected structure. You don't need to annotate everything —
+# focus on what matters for Polarion import.
+
+source: corpus/my-document.pdf
+document_type: requirements_spec  # requirements_spec | test_procedure | design_doc | standard | mixed
+frequency: medium                 # high (3x weight) | medium (2x) | low (1x)
+
+# Expected heading structure.
+# List ALL headings in document order with correct levels.
+# Text doesn't need to be exact — fuzzy matching handles minor differences.
+headings:
+  - text: "1 Introduction"
+    level: 1
+  - text: "1.1 Purpose"
+    level: 2
+  # ... add all expected headings
+
+# Expected tables.
+# approx_rows/approx_cols: ±20% tolerance.
+# spot_checks: verify specific cells contain expected text (substring match).
+tables:
+  - page: 3
+    approx_rows: 12
+    approx_cols: 4
+    has_header: true
+    spot_checks:
+      - {row: 0, col: 0, contains: "Requirement ID"}
+      - {row: 0, col: 1, contains: "Description"}
+
+# Expected lists.
+# approx_items: ±30% tolerance.
+lists:
+  - page: 5
+    type: ordered     # ordered | unordered
+    approx_items: 8
+    nested: true
+
+# Expected figures.
+figures:
+  - page: 7
+    has_caption: true
+    caption_contains: "System Architecture"

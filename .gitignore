@@ -1,0 +1,22 @@
+# PDF corpus (too large for git)
+corpus/*.pdf
+
+# Evaluation results
+results/*.json
+results/*.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
